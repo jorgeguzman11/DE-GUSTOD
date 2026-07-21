@@ -1,0 +1,15 @@
+# Dependencias y builds (por si el proyecto crece)
+node_modules/
+dist/
+.next/
+.venv/
+__pycache__/
+
+# Entornos y secretos (nunca subir)
+.env
+.env.*
+!.env.example
+
+# Artefactos de herramientas de deploy
+.vercel/
+.DS_Store
