@@ -714,6 +714,14 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
         <div class="conv" id="aConv"></div>
       </div>
       <div class="field">
+        <label>Precio en bolívares (VES)</label>
+        <div class="input-money">
+          <span class="cur">Bs</span>
+          <input id="aAmtBs" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="conv" id="aConvBs"></div>
+      </div>
+      <div class="field">
         <label>Fecha de vencimiento</label>
         <input class="input" id="aDue" type="date" value="${t}" min="${t.slice(0,4)-1}-01-01">
         <div class="quick-dates" id="qd">
@@ -725,12 +733,21 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
       </div>
       <button class="btn-primary" id="saveAcc">Guardar cuenta</button>
     `);
-    const amt = $("#aAmt"), conv = $("#aConv"), due = $("#aDue");
-    function upd(){
+    const amt = $("#aAmt"), amtBs = $("#aAmtBs"), conv = $("#aConv"), convBs = $("#aConvBs"), due = $("#aDue");
+    function fromUsd(){
       const v = parseFloat(amt.value)||0;
+      if(db.rate>0) amtBs.value = v>0 ? (v*db.rate).toFixed(2) : "";
       conv.textContent = (v>0 && db.rate>0) ? "≈ "+fmtVes(v*db.rate)+" a la tasa actual" : (v>0 && !db.rate ? "Configura la tasa para ver el monto en Bs" : "");
+      convBs.textContent = "";
     }
-    amt.addEventListener("input",upd);
+    function fromBs(){
+      const b = parseFloat(amtBs.value)||0;
+      if(db.rate>0) amt.value = b>0 ? (b/db.rate).toFixed(2) : "";
+      convBs.textContent = (b>0 && db.rate>0) ? "≈ $"+fmtUsd(b/db.rate)+" a la tasa actual" : (b>0 && !db.rate ? "Configura la tasa para convertir a dólares" : "");
+      conv.textContent = "";
+    }
+    amt.addEventListener("input",fromUsd);
+    amtBs.addEventListener("input",fromBs);
     $("#qd").addEventListener("click",e=>{
       const b = e.target.closest(".qd"); if(!b) return;
       const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+ +b.dataset.d);
@@ -740,9 +757,15 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
     });
     $("#saveAcc").addEventListener("click",()=>{
       const product = $("#aProd").value.trim();
-      const amountUsd = parseFloat(amt.value);
+      let amountUsd = parseFloat(amt.value);
+      const bsVal = parseFloat(amtBs.value)||0;
+      // Si solo se llenó bolívares, convertir a dólares con la tasa (la cuenta se guarda en dólares)
+      if(!(amountUsd>0) && bsVal>0 && db.rate>0) amountUsd = bsVal/db.rate;
       if(!product){ $("#aProd").focus(); toast("Escribe el producto"); return; }
-      if(!(amountUsd>0)){ amt.focus(); toast("Escribe un precio válido"); return; }
+      if(!(amountUsd>0)){
+        if(bsVal>0 && !(db.rate>0)){ amtBs.focus(); toast("Configura la tasa para usar el precio en bolívares"); return; }
+        amt.focus(); toast("Escribe un precio válido"); return;
+      }
       db.accounts.push({ id:uid(), clientId:cid, product, amountUsd:+amountUsd.toFixed(2), dueDate:due.value||null, createdAt:todayStr(), payments:[], paidAt:null });
       save(); history.back(); renderDetail(); renderHome(); toast("Cuenta cargada ✓");
     });
