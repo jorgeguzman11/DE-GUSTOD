@@ -27,6 +27,13 @@
     --warn:#C77700;
     --warn-soft:#FBF0DD;
     --ok:#0E9E77;
+    /* Botones transparentes con alto relieve (azul claro + gris) */
+    --btn-blue:#3E9BE0;
+    --btn-blue-ink:#1E6FB0;
+    --btn-gray:#5E6976;
+    --glass:rgba(255,255,255,.40);
+    --relief-hi:rgba(255,255,255,.92);
+    --relief-lo:rgba(88,108,130,.26);
     --shadow:0 1px 2px rgba(16,24,40,.04), 0 6px 20px rgba(16,24,40,.06);
     --radius:18px;
     --radius-sm:12px;
@@ -48,6 +55,12 @@
       --danger-soft:#331B1C;
       --warn:#E5A94E;
       --warn-soft:#33280F;
+      --btn-blue:#5BB0EE;
+      --btn-blue-ink:#8CCBF5;
+      --btn-gray:#98A1AC;
+      --glass:rgba(255,255,255,.05);
+      --relief-hi:rgba(255,255,255,.07);
+      --relief-lo:rgba(0,0,0,.55);
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
     }
   }
@@ -153,12 +166,14 @@
     position:fixed;left:50%;transform:translateX(-50%);
     bottom:calc(20px + var(--safe-bottom));z-index:30;
     display:flex;align-items:center;gap:9px;
-    background:var(--brand);color:#fff;font-weight:700;font-size:15.5px;
+    background:color-mix(in srgb, var(--card) 60%, var(--glass));color:var(--btn-blue-ink);font-weight:800;font-size:15.5px;
     padding:15px 24px;border-radius:999px;
-    box-shadow:0 8px 24px rgba(14,158,119,.42);
-    transition:transform .12s ease-out;
+    border:1px solid var(--relief-lo);
+    box-shadow:-3px -3px 7px var(--relief-hi), 4px 5px 12px var(--relief-lo);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:box-shadow .12s ease-out;
   }
-  .fab:active{transform:translateX(-50%) scale(.95)}
+  .fab:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 8px var(--relief-lo)}
   .fab svg{flex:none}
 
   /* ---------- Detail view ---------- */
@@ -181,9 +196,9 @@
   .client-total .b{font-size:14px;color:var(--muted);font-weight:600}
   .client-total.done .u{color:var(--brand)}
 
-  .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#25D366;color:#062e16;font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;box-shadow:0 6px 18px rgba(37,211,102,.28);transition:transform .12s ease-out,opacity .15s}
-  .wa-btn:active{transform:scale(.98)}
-  .wa-btn:disabled{background:var(--line);color:var(--muted);box-shadow:none}
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:#1FA855;font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out,opacity .15s}
+  .wa-btn:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
+  .wa-btn:disabled{color:var(--muted);box-shadow:inset -1px -1px 3px var(--relief-hi), inset 2px 2px 5px var(--relief-lo);opacity:.7}
 
   .acc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow);margin-bottom:10px;position:relative;overflow:hidden}
   .acc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
@@ -204,12 +219,12 @@
   .pill.partial{background:var(--warn-soft);color:var(--warn)}
   .acc .paidinfo{font-size:12.5px;color:var(--muted);padding-left:8px;margin-top:7px}
   .acc-actions{display:flex;gap:8px;margin-top:12px;padding-left:8px}
-  .btn-sm{flex:1;text-align:center;font-size:13.5px;font-weight:700;padding:10px;border-radius:11px;transition:transform .12s ease-out,background .15s}
-  .btn-sm:active{transform:scale(.97)}
-  .btn-sm.pay{background:var(--brand);color:#fff}
-  .btn-sm.abono{background:var(--brand-soft);color:var(--brand-dark)}
-  .btn-sm.undo{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-  .btn-sm.del{background:var(--danger-soft);color:var(--danger);flex:none;padding:10px 14px}
+  .btn-sm{flex:1;text-align:center;font-size:13.5px;font-weight:700;padding:10px;border-radius:11px;background:var(--glass);border:1px solid var(--relief-lo);box-shadow:-2px -2px 5px var(--relief-hi), 3px 3px 7px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
+  .btn-sm:active{box-shadow:inset -2px -2px 4px var(--relief-hi), inset 2px 2px 5px var(--relief-lo)}
+  .btn-sm.pay{color:var(--btn-blue-ink)}
+  .btn-sm.abono{color:var(--btn-gray)}
+  .btn-sm.undo{color:var(--btn-gray)}
+  .btn-sm.del{color:var(--danger);flex:none;padding:10px 14px}
 
   /* ---------- Modal ---------- */
   .scrim{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.42);opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -231,13 +246,17 @@
   .row2{display:flex;gap:10px}
   .row2 .field{flex:1}
   .quick-dates{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
-  .qd{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted);transition:transform .12s ease-out,background .15s,color .15s}
-  .qd:active{transform:scale(.94)}
-  .qd.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
-  .btn-primary{width:100%;background:var(--brand);color:#fff;font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;transition:transform .12s ease-out,opacity .15s}
-  .btn-primary:active{transform:scale(.985)}
+  .qd{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;background:var(--glass);border:1px solid var(--relief-lo);color:var(--btn-gray);box-shadow:-2px -2px 4px var(--relief-hi), 2px 2px 5px var(--relief-lo);transition:box-shadow .12s ease-out,color .15s}
+  .qd:active{box-shadow:inset -1px -1px 3px var(--relief-hi), inset 2px 2px 4px var(--relief-lo)}
+  .qd.on{color:var(--btn-blue-ink);box-shadow:inset -1px -1px 3px var(--relief-hi), inset 2px 2px 4px var(--relief-lo)}
+  .btn-primary{width:100%;background:var(--glass);color:var(--btn-blue-ink);font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out,opacity .15s}
+  .btn-primary:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
   .btn-primary:disabled{opacity:.45}
   .btn-ghost{width:100%;background:none;color:var(--muted);font-weight:600;font-size:15px;padding:13px;margin-top:2px}
+  /* Pagar toda la cuenta del cliente */
+  .pay-all{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:var(--btn-blue-ink);font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
+  .pay-all:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
+  .pay-all .ico{width:20px;height:20px;flex:none;color:var(--btn-blue)}
 
   /* new-account item rows inside add modal */
   .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);z-index:80;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
@@ -521,6 +540,15 @@
     body.appendChild(tot);
 
     const pending = accs.filter(a=>!accSettled(a));
+
+    // Botón: pagar toda la cuenta del cliente (salda todas sus cuentas pendientes)
+    if(pending.length){
+      const payAll = el("button","pay-all");
+      payAll.innerHTML = `<span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Pagar toda la cuenta ($${fmtUsd(bal)})`;
+      payAll.addEventListener("click",()=>settleAllClient(c.id));
+      body.appendChild(payAll);
+    }
+
     const wa = el("button","wa-btn");
     wa.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.5c-.1.1-.3.3-.4.4-.1.1-.3.3-.1.5.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1.1-.2.6-.7.8-.9.1-.2.3-.2.5-.1l1.7.8c.5.2.8.4.9.5.1.2.1.7-.1 1.3Z"/></svg>
       ${pending.length?`Recordar por WhatsApp`:`Sin deudas que recordar`}`;
@@ -591,6 +619,19 @@
   }
 
   /* ---------------- Account actions ---------------- */
+  function settleAllClient(cid){
+    const c = db.clients.find(x=>x.id===cid);
+    const pend = db.accounts.filter(a=>a.clientId===cid && !accSettled(a));
+    if(!pend.length){ toast("No hay nada pendiente"); return; }
+    const total = pend.reduce((s,a)=>s+accRemaining(a),0);
+    if(!confirm(`¿Pagar toda la cuenta de ${c?c.name:"este cliente"}?\nSe saldarán ${pend.length} cuenta(s) por un total de $${fmtUsd(total)}.`)) return;
+    const today = todayStr();
+    for(const a of pend){
+      (a.payments = a.payments||[]).push({usd:accRemaining(a), date:today});
+      a.paidAt = today;
+    }
+    save(); renderDetail(); renderHome(); toast("Cuenta del cliente saldada ✓");
+  }
   function settleAccount(id){
     const a = db.accounts.find(x=>x.id===id); if(!a) return;
     const rem = accRemaining(a);
