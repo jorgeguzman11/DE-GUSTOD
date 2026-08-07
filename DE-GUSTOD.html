@@ -252,6 +252,10 @@
   .btn-primary:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
   .btn-primary:disabled{opacity:.45}
   .btn-ghost{width:100%;background:none;color:var(--muted);font-weight:600;font-size:15px;padding:13px;margin-top:2px}
+  /* Botón de estado de cuenta (PDF) en el inicio */
+  .stmt-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:var(--btn-gray);font-weight:700;font-size:14.5px;padding:12px;border-radius:14px;margin-bottom:14px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
+  .stmt-btn:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
+  .stmt-btn svg{color:var(--btn-blue)}
   /* Pagar toda la cuenta del cliente */
   .pay-all{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:var(--btn-blue-ink);font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
   .pay-all:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
@@ -265,6 +269,30 @@
   .client,.acc{animation:fadeUp .28s ease-out both}
   @media (prefers-reduced-motion: reduce){
     *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  }
+
+  /* ---------- Estado de cuenta imprimible (PDF) ---------- */
+  #printArea{display:none}
+  #printArea .doc{font-family:var(--font);color:#111;padding:4px}
+  #printArea h1{font-size:22px;margin:0 0 2px}
+  #printArea h1 span{color:#0E7C5B}
+  #printArea .sub{font-size:12px;color:#555;margin:0 0 2px}
+  #printArea .cli{margin-top:18px}
+  #printArea .cli h2{font-size:15px;margin:0 0 2px;border-bottom:2px solid #111;padding-bottom:3px}
+  #printArea .cli .ph{font-size:11px;color:#555;font-weight:normal}
+  #printArea table{width:100%;border-collapse:collapse;font-size:12px;margin-top:5px}
+  #printArea th,#printArea td{text-align:left;padding:5px 6px;border-bottom:1px solid #ccc}
+  #printArea th{background:#f0f2f4;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+  #printArea td.num,#printArea th.num{text-align:right;white-space:nowrap}
+  #printArea td.over{color:#B42318;font-weight:700}
+  #printArea .sub-row td{font-weight:700;border-top:1px solid #111;border-bottom:none}
+  #printArea .grand{margin-top:22px;border-top:3px double #111;padding-top:8px;display:flex;justify-content:space-between;font-size:16px;font-weight:800}
+  #printArea .foot{margin-top:14px;font-size:10px;color:#777}
+  @media print{
+    @page{margin:14mm}
+    html,body{background:#fff!important}
+    #app,.view,.fab,.scrim,.sheet,.toast{display:none!important}
+    #printArea{display:block!important}
   }
 </style>
 </head>
@@ -294,6 +322,11 @@
         <div><div class="k">Clientes con deuda</div><div class="v" id="sumClients">0</div></div>
       </div>
     </section>
+
+    <button class="stmt-btn" id="statementBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+      Estado de cuenta (PDF)
+    </button>
 
     <div class="searchbar">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -336,6 +369,9 @@
 <!-- Modal scrim + sheet -->
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet"></div>
+
+<!-- Área imprimible: estado de cuenta general (solo visible al imprimir / guardar PDF) -->
+<div id="printArea"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -866,8 +902,52 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
     });
   }
 
+  /* ---------------- Estado de cuenta general (PDF) ---------------- */
+  function generateStatement(){
+    // Todas las cuentas por cobrar (con saldo pendiente), agrupadas y ordenadas por cliente
+    const groups = db.clients
+      .map(c=>({c, accs: db.accounts.filter(a=>a.clientId===c.id && !accSettled(a))
+        .sort((a,b)=>(daysDiff(a.dueDate)??9e9)-(daysDiff(b.dueDate)??9e9))}))
+      .filter(x=>x.accs.length)
+      .sort((a,b)=>a.c.name.localeCompare(b.c.name));
+    if(!groups.length){ toast("No hay cuentas por cobrar"); return; }
+
+    const now = new Date();
+    const fdate = String(now.getDate()).padStart(2,"0")+"/"+String(now.getMonth()+1).padStart(2,"0")+"/"+now.getFullYear();
+    const rateTxt = db.rate>0 ? (+db.rate).toLocaleString("es-VE",{maximumFractionDigits:2})+" Bs/$" : "sin definir";
+
+    let grand = 0;
+    let html = `<div class="doc">
+      <h1>DE-<span>GUSTOD</span></h1>
+      <p class="sub">Estado de cuenta general — cuentas por cobrar</p>
+      <p class="sub">Generado el ${fdate} · Tasa: ${rateTxt} · ${groups.length} cliente(s)</p>`;
+
+    for(const {c, accs} of groups){
+      let sub = 0, rows = "";
+      for(const a of accs){
+        const rem = accRemaining(a); sub += rem; grand += rem;
+        const over = daysDiff(a.dueDate)!==null && daysDiff(a.dueDate)<0;
+        const dueTxt = a.dueDate ? fmtDateShort(a.dueDate) : "—";
+        const bs = db.rate>0 ? fmtVes(ves(rem)) : "—";
+        rows += `<tr><td>${esc(a.product)}</td><td class="${over?'over':''}">${dueTxt}${over?' (vencida)':''}</td><td class="num">$${fmtUsd(rem)}</td><td class="num">${bs}</td></tr>`;
+      }
+      html += `<div class="cli">
+        <h2>${esc(c.name)} ${c.phone?`<span class="ph">· ${esc(c.phone)}</span>`:""}</h2>
+        <table>
+          <thead><tr><th>Producto</th><th>Vence</th><th class="num">US$</th><th class="num">Bs</th></tr></thead>
+          <tbody>${rows}<tr class="sub-row"><td colspan="2">Subtotal</td><td class="num">$${fmtUsd(sub)}</td><td class="num">${db.rate>0?fmtVes(ves(sub)):"—"}</td></tr></tbody>
+        </table></div>`;
+    }
+    html += `<div class="grand"><span>Total por cobrar</span><span>$${fmtUsd(grand)}${db.rate>0?" · "+fmtVes(ves(grand)):""}</span></div>
+      <p class="foot">Documento generado desde la app DE-GUSTOD. Los montos en bolívares se calculan a la tasa indicada.</p></div>`;
+
+    $("#printArea").innerHTML = html;
+    setTimeout(()=>window.print(), 60);
+  }
+
   /* ---------------- Events ---------------- */
   $("#addClientFab").addEventListener("click",()=>openClientSheet());
+  $("#statementBtn").addEventListener("click",generateStatement);
   $("#rateChip").addEventListener("click",openRateSheet);
   $("#summary").addEventListener("click",e=>{ if(db.rate<=0) openRateSheet(); });
   $("#detailBack").addEventListener("click",()=>history.back());
