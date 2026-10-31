@@ -257,6 +257,32 @@
   .stmt-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:var(--btn-gray);font-weight:700;font-size:14.5px;padding:12px;border-radius:14px;margin-bottom:14px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
   .stmt-btn:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
   .stmt-btn svg{color:var(--btn-blue)}
+
+  /* Estado claro de deuda con abonos */
+  .debt-status{margin-top:12px;padding-top:11px;border-top:1px dashed var(--relief-lo);display:grid;gap:5px}
+  .debt-status .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);font-weight:600}
+  .debt-status .row b{color:var(--ink);font-weight:800}
+  .debt-status .row.owe b{color:var(--danger)}
+  .debt-status .row.ok b{color:var(--btn-blue-ink)}
+  .abono-all{color:var(--btn-gray)}
+  .abono-all .ico{color:var(--btn-gray)}
+  /* Top 5 semanal */
+  .top5{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .top5 h2{font-size:14px;font-weight:700;margin:0 0 2px;text-transform:uppercase;letter-spacing:.01em;color:var(--muted)}
+  .top5 .range{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .top5 .item{display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid var(--line)}
+  .top5 .item:first-of-type{border-top:none}
+  .top5 .rank{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--btn-blue-ink);background:var(--glass);border:1px solid var(--relief-lo);box-shadow:-1px -1px 3px var(--relief-hi),2px 2px 4px var(--relief-lo);flex:none}
+  .top5 .nm{flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top5 .nm small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+  .top5 .amt{font-weight:800;font-size:15px}
+  .top5 .none{font-size:13.5px;color:var(--muted);padding:6px 0 2px}
+  /* Aviso del proveedor */
+  .bill-msg{font-size:15px;line-height:1.5;margin:0 0 14px}
+  .bill-box{border:1px solid var(--relief-lo);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:grid;gap:6px;box-shadow:inset -1px -1px 3px var(--relief-hi),inset 2px 2px 5px var(--relief-lo)}
+  .bill-box .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600}
+  .bill-box .row b{color:var(--ink);font-weight:800}
+  .bill-box .row.late b{color:var(--danger)}
   /* Pagar toda la cuenta del cliente */
   .pay-all{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:var(--btn-blue-ink);font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
   .pay-all:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
@@ -328,6 +354,12 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
       Estado de cuenta (PDF)
     </button>
+
+    <section class="top5" id="top5">
+      <h2>Top 5 clientes de la semana</h2>
+      <div class="range" id="top5Range"></div>
+      <div id="top5List"></div>
+    </section>
 
     <div class="searchbar">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -535,7 +567,7 @@
     return e;
   }
 
-  function renderHome(){ renderSummary(); renderList(); }
+  function renderHome(){ renderSummary(); renderTop5(); renderList(); }
 
   /* ---------------- Detail view ---------------- */
   let currentClient = null;
@@ -573,9 +605,26 @@
     tot.innerHTML = `<div class="k">${done?"Cuenta saldada":"Debe en total"}</div>
       <div class="u">$${fmtUsd(bal)}</div>
       <div class="b">${db.rate>0 ? fmtVes(ves(bal)) : "Configura la tasa para ver en Bs"}</div>`;
+    const pending = accs.filter(a=>!accSettled(a));
+    const pendTotal = pending.reduce((s,a)=>s+(+a.amountUsd||0),0);
+    const pendPaid = pending.reduce((s,a)=>s+accPaid(a),0);
+    if(!done && pendPaid>0.0001){
+      const dues = pending.map(a=>a.dueDate).filter(Boolean).sort();
+      tot.innerHTML += `<div class="debt-status">
+        <div class="row"><span>Total de la cuenta${dues[0]?" · vence "+fmtDateShort(dues[0]):""}</span><b>$${fmtUsd(pendTotal)}</b></div>
+        <div class="row ok"><span>Abonado</span><b>$${fmtUsd(pendPaid)}</b></div>
+        <div class="row owe"><span>Debe aún</span><b>$${fmtUsd(bal)}${db.rate>0?" · "+fmtVes(ves(bal)):""}</b></div>
+      </div>`;
+    }
     body.appendChild(tot);
 
-    const pending = accs.filter(a=>!accSettled(a));
+    // Botón: abono total a la cuenta del cliente (pago parcial repartido entre sus cuentas)
+    if(pending.length){
+      const abAll = el("button","pay-all abono-all");
+      abAll.innerHTML = `<span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span> Abonar a la cuenta`;
+      abAll.addEventListener("click",()=>openClientAbonoSheet(c.id));
+      body.appendChild(abAll);
+    }
 
     // Botón: pagar toda la cuenta del cliente (salda todas sus cuentas pendientes)
     if(pending.length){
@@ -946,6 +995,120 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
     setTimeout(()=>window.print(), 60);
   }
 
+
+  /* ---------------- Abono total a la cuenta del cliente ---------------- */
+  function openClientAbonoSheet(cid){
+    const c = db.clients.find(x=>x.id===cid); if(!c) return;
+    const pend = db.accounts.filter(a=>a.clientId===cid && !accSettled(a));
+    const rem = pend.reduce((s,a)=>s+accRemaining(a),0);
+    if(!(rem>0.0001)){ toast("No hay nada pendiente"); return; }
+    openSheet(`
+      <h3>Abonar a la cuenta</h3>
+      <div class="field"><div class="hint">${esc(c.name)} debe $${fmtUsd(rem)} en ${pend.length} cuenta(s). El abono se aplica primero a la cuenta que vence antes.</div></div>
+      <div class="field">
+        <label>Monto del abono (dólares)</label>
+        <div class="input-money"><span class="cur">$</span>
+          <input id="caUsd" type="number" inputmode="decimal" placeholder="0.00" min="0" max="${rem.toFixed(2)}" step="0.01">
+        </div>
+      </div>
+      <div class="field">
+        <label>Monto del abono (bolívares)</label>
+        <div class="input-money"><span class="cur">Bs</span>
+          <input id="caBs" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="conv" id="caConv"></div>
+      </div>
+      <button class="btn-primary" id="saveCA">Guardar abono</button>
+    `);
+    const usd=$("#caUsd"), bs=$("#caBs"), conv=$("#caConv");
+    function hint(v){
+      conv.textContent = v>0 ? (v>=rem-0.005 ? "Con este monto la cuenta queda saldada" : "Quedará debiendo: $"+fmtUsd(rem-v)+(db.rate>0?" · "+fmtVes(ves(rem-v)):"")) : "";
+    }
+    usd.addEventListener("input",()=>{
+      const v=parseFloat(usd.value)||0;
+      if(db.rate>0) bs.value = v>0 ? (v*db.rate).toFixed(2) : "";
+      hint(v);
+    });
+    bs.addEventListener("input",()=>{
+      const b=parseFloat(bs.value)||0;
+      if(db.rate>0){ const v=b/db.rate; usd.value = b>0 ? v.toFixed(2) : ""; hint(v); }
+      else conv.textContent = b>0 ? "Configura la tasa para convertir a dólares" : "";
+    });
+    $("#saveCA").addEventListener("click",()=>{
+      let v = parseFloat(usd.value)||0;
+      const b = parseFloat(bs.value)||0;
+      if(!(v>0) && b>0 && db.rate>0) v = b/db.rate;
+      if(!(v>0)){ usd.focus(); toast(b>0 ? "Configura la tasa para abonar en bolívares" : "Escribe un monto"); return; }
+      let left = v>=rem-0.005 ? rem : +v.toFixed(2);
+      const today = todayStr();
+      const order = pend.slice().sort((a,b)=>(daysDiff(a.dueDate)??9e9)-(daysDiff(b.dueDate)??9e9));
+      for(const a of order){
+        if(left<=0.0001) break;
+        const take = Math.min(left, accRemaining(a));
+        (a.payments=a.payments||[]).push({usd:+take.toFixed(2), date:today, general:true});
+        if(accSettled(a)) a.paidAt=today;
+        left -= take;
+      }
+      save(); history.back(); renderDetail(); renderHome(); toast("Abono registrado ✓");
+    });
+  }
+
+  /* ---------------- Top 5 clientes de la semana ---------------- */
+  function renderTop5(){
+    const t = parseDate(todayStr());
+    const since = new Date(t); since.setDate(since.getDate()-6);
+    const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const sinceStr = fmt(since);
+    $("#top5Range").textContent = "Compras de los últimos 7 días ("+fmtDateShort(sinceStr)+" – "+fmtDateShort(fmt(t))+")";
+    const tot = {};
+    for(const a of db.accounts){
+      if(!a.createdAt || a.createdAt < sinceStr) continue;
+      const o = tot[a.clientId] || (tot[a.clientId]={usd:0,n:0});
+      o.usd += (+a.amountUsd||0); o.n++;
+    }
+    const rows = Object.entries(tot)
+      .map(([id,o])=>({c:db.clients.find(x=>x.id===id), ...o}))
+      .filter(r=>r.c)
+      .sort((a,b)=>b.usd-a.usd || b.n-a.n)
+      .slice(0,5);
+    const box = $("#top5List");
+    if(!rows.length){ box.innerHTML = `<div class="none">Aún no hay compras esta semana.</div>`; return; }
+    box.innerHTML = rows.map((r,i)=>`<div class="item">
+      <div class="rank">${i+1}</div>
+      <div class="nm">${esc(r.c.name)}<small>${r.n} compra${r.n>1?"s":""}</small></div>
+      <div class="amt">$${fmtUsd(r.usd)}</div></div>`).join("");
+  }
+
+  /* ---------------- Aviso del proveedor (alojamiento y data) ---------------- */
+  const BILL_KEY = "degustod.billing";
+  const BILL_DUE = "2026-11-29";
+  const BILL_PRICE = 24.99;
+  const BILL_MSG = "Mensaje de alojamiento y data, en el siguiente te recordamos que tu prueba en nuestro servidor esta por llegar a su fin y que pagando un nuevo año tienes beneficios ilimitados y base de datos segura del scrip";
+  function maybeShowBilling(){
+    let last = null;
+    try{ last = (JSON.parse(localStorage.getItem(BILL_KEY)||"{}")).last || null; }catch(e){}
+    const today = todayStr();
+    if(last){
+      const gap = Math.round((parseDate(today)-parseDate(last))/86400000);
+      if(gap<2) return; // se muestra cada 2 días
+    }
+    if(sheetOpen) return;
+    try{ localStorage.setItem(BILL_KEY, JSON.stringify({last:today})); }catch(e){}
+    const n = daysDiff(BILL_DUE);
+    const dueTxt = n>0 ? "Vence en "+n+(n===1?" día":" días") : (n===0 ? "Vence hoy" : "Plazo vencido hace "+Math.abs(n)+(Math.abs(n)===1?" día":" días"));
+    openSheet(`
+      <h3>Alojamiento y data</h3>
+      <p class="bill-msg">${esc(BILL_MSG)}</p>
+      <div class="bill-box">
+        <div class="row"><span>Pago anual (alojamiento + data)</span><b>$${fmtUsd(BILL_PRICE)}</b></div>
+        <div class="row ${n<0?"late":""}"><span>Fecha de vencimiento</span><b>${fmtDateShort(BILL_DUE)}</b></div>
+        <div class="row ${n<0?"late":""}"><span>Estado</span><b>${dueTxt}</b></div>
+      </div>
+      <button class="btn-primary" id="billOk">Entendido</button>
+    `);
+    $("#billOk").addEventListener("click",()=>history.back());
+  }
+
   /* ---------------- Events ---------------- */
   $("#addClientFab").addEventListener("click",()=>openClientSheet());
   $("#statementBtn").addEventListener("click",generateStatement);
@@ -963,6 +1126,9 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
 
   /* ---------------- Init ---------------- */
   renderHome();
+
+  // Aviso periódico del proveedor (cada 2 días)
+  setTimeout(maybeShowBilling, 700);
 
   // First-run: gently prompt for rate
   if(db.rate<=0 && db.clients.length===0){
