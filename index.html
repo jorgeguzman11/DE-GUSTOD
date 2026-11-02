@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
 <meta name="description" content="DE-GUSTOD — Control de cuentas por cobrar (fiado) para pequeños negocios. Lleva el fiado por cliente, precios en dólares, tasa a bolívares y recordatorios por WhatsApp. Funciona sin conexión.">
 <meta name="theme-color" content="#0E9E77">
@@ -420,17 +422,38 @@
     try{
       const raw = localStorage.getItem(KEY);
       if(!raw) return structuredClone(DEFAULT);
-      const d = JSON.parse(raw);
-      return Object.assign(structuredClone(DEFAULT), d);
+      return sanitize(JSON.parse(raw));
     }catch(e){ return structuredClone(DEFAULT); }
   }
-  function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+  // Fuerza tipos seguros a lo guardado (manipulación manual, copias corruptas) sin descartar registros válidos
+  function sanitize(d){
+    const str = (v,max)=>String(v==null?"":v).slice(0,max||200);
+    const num = v=>{ v=+v; return isFinite(v)&&v>=0 ? v : 0; };
+    const date = v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"") ? v : null;
+    const nid = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const out = structuredClone(DEFAULT);
+    if(!d || typeof d!=="object") return out;
+    out.rate = num(d.rate);
+    out.clients = (Array.isArray(d.clients)?d.clients:[]).filter(c=>c&&typeof c==="object")
+      .map(c=>({id:str(c.id,40)||nid(), name:str(c.name,120), phone:str(c.phone,40)}));
+    out.accounts = (Array.isArray(d.accounts)?d.accounts:[]).filter(a=>a&&typeof a==="object")
+      .map(a=>({id:str(a.id,40)||nid(), clientId:str(a.clientId,40), product:str(a.product,200),
+        amountUsd:num(a.amountUsd), dueDate:date(a.dueDate), createdAt:date(a.createdAt)||todayStr(),
+        payments:(Array.isArray(a.payments)?a.payments:[]).filter(x=>x&&typeof x==="object")
+          .map(x=>({...x, usd:num(x.usd), date:date(x.date)||todayStr()})),
+        paidAt:date(a.paidAt)}));
+    return out;
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch(e){ toast("No se pudo guardar: almacenamiento lleno o bloqueado"); }
+  }
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 
   /* ---------------- Helpers ---------------- */
   const $ = s => document.querySelector(s);
   const el = (t,c)=>{const e=document.createElement(t); if(c) e.className=c; return e;};
-  const esc = s => (s||"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const esc = s => String(s==null?"":s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
   function fmtUsd(n){
     n = +n || 0;
@@ -766,7 +789,7 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
       return;
     }
     const url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   /* ---------------- Sheets (modals) ---------------- */
@@ -1134,6 +1157,8 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
   if(db.rate<=0 && db.clients.length===0){
     // no auto-open; keep the summary hint visible
   }
+
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
   // Service worker
   if("serviceWorker" in navigator){
