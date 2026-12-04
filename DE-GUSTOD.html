@@ -285,6 +285,12 @@
   .bill-box .row b{color:var(--ink);font-weight:800}
   .bill-box .row.late b{color:var(--danger)}
 
+/* ---------- Pausa de acceso (reversible) ---------- */
+  #pauseOverlay{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center;background:color-mix(in srgb, var(--bg) 97%, black 3%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  #pauseOverlay.on{display:flex}
+  #pauseOverlay .ico{width:64px;height:64px;border-radius:20px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center}
+  #pauseOverlay h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+  #pauseOverlay p{margin:0;max-width:300px;color:var(--muted);font-size:14.5px;line-height:1.5}
   [hidden]{display:none!important}
   .tabs{display:flex;gap:6px;margin-top:12px;padding:4px;border-radius:14px;background:var(--bg);box-shadow:inset 1px 1px 4px var(--relief-lo),inset -1px -1px 3px var(--relief-hi)}
   .tabs button{flex:1;padding:9px 6px;border-radius:11px;font-weight:700;font-size:14px;color:var(--btn-gray);transition:box-shadow .12s ease-out,color .15s}
@@ -343,6 +349,12 @@
 </style>
 </head>
 <body>
+<!-- Pausa de acceso: se activa/desactiva solo con ACCESS_PAUSED más abajo en el script. No borra ni toca ningún dato guardado. -->
+<div id="pauseOverlay" aria-live="polite">
+  <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg></div>
+  <h2>Acceso pausado</h2>
+  <p>El dueño de esta app pausó el acceso temporalmente. Tus datos están intactos y la app vuelve a estar disponible cuando se reactive.</p>
+</div>
 <div id="app">
   <header class="top">
     <div class="top-row">
@@ -479,6 +491,9 @@
 "use strict";
 (function(){
   /* ---------------- Storage ---------------- */
+  // Interruptor de pausa: cámbialo a true/false para pausar o reactivar el acceso.
+  // No borra ni modifica ningún dato guardado; solo bloquea la interacción mientras está en true.
+  const ACCESS_PAUSED = true;
   const KEY = "degustod.v1";
   const DEFAULT = { rate: 0, clients: [], accounts: [], suppliers: [], bills: [] };
   let db = load();
@@ -1634,6 +1649,10 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
   });
 
   /* ---------------- Init ---------------- */
+  if(ACCESS_PAUSED){
+    $("#pauseOverlay").classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
   renderHome();
 
   // Aviso periódico del proveedor (cada 2 días)
