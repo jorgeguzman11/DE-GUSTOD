@@ -91,22 +91,13 @@
     -webkit-backdrop-filter:saturate(180%) blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .top-row{display:flex;align-items:center;justify-content:flex-start;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
   .brand .logo{width:34px;height:34px;border-radius:10px;flex:none;display:block}
   .brand .brand-text{min-width:0}
   .brand h1{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand h1 span{color:var(--brand)}
   .brand .brand-by{margin:0;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rate-chip{
-    display:flex;align-items:center;gap:6px;
-    background:var(--card);border:1px solid var(--line);
-    padding:7px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);
-    box-shadow:var(--shadow);transition:transform .12s ease-out;
-  }
-  .rate-chip:active{transform:scale(.96)}
-  .rate-chip small{color:var(--muted);font-weight:600}
-  .rate-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
 
   main{flex:1;padding:16px 16px calc(120px + var(--safe-bottom));position:relative}
 
@@ -381,6 +372,9 @@
 <div id="app">
   <header class="top">
     <div class="top-row">
+      <button class="icon-btn" id="businessBtn" aria-label="Mi comercio">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      </button>
       <div class="brand">
         <img class="logo" src="icon.svg" alt="">
         <div class="brand-text">
@@ -388,14 +382,6 @@
           <p class="brand-by">by Panalink.io</p>
         </div>
       </div>
-      <button class="icon-btn" id="businessBtn" aria-label="Mi comercio">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
-      </button>
-      <button class="rate-chip" id="rateChip" aria-label="Editar tasa de cambio">
-        <span class="dot"></span>
-        <span id="rateVal">—</span>
-        <small>Bs/$</small>
-      </button>
     </div>
     <div class="tabs" role="tablist">
       <button class="on" id="tabRecv" role="tab" aria-selected="true">Por cobrar</button>
@@ -684,7 +670,6 @@
     $("#sumVes").textContent = db.rate>0 ? fmtVes(ves(total)) : "Configura la tasa de cambio";
     $("#sumOverdue").textContent = "$"+fmtUsd(overdue);
     $("#sumClients").textContent = withDebt.size;
-    $("#rateVal").textContent = db.rate>0 ? (+db.rate).toLocaleString("es-VE",{maximumFractionDigits:2}) : "Tasa";
   }
 
   let searchTerm = "";
@@ -1111,27 +1096,6 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏
     $("#payAll").addEventListener("click",()=>{ history.back(); settleAccount(id); });
   }
 
-  /* Rate */
-  function openRateSheet(){
-    openSheet(`
-      <h3>Tasa de cambio</h3>
-      <div class="field">
-        <label>Bolívares por dólar (Bs/$)</label>
-        <div class="input-money"><span class="cur">Bs</span>
-          <input id="rInp" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01" value="${db.rate>0?db.rate:""}">
-        </div>
-        <div class="hint">Se usa solo para mostrar los montos en bolívares al momento de cobrar. Los precios siempre se guardan en dólares.</div>
-      </div>
-      <button class="btn-primary" id="saveRate">Guardar tasa</button>
-    `);
-    $("#saveRate").addEventListener("click",()=>{
-      const v = parseFloat($("#rInp").value)||0;
-      db.rate = v>0 ? +v : 0;
-      save(); history.back(); renderHome(); if(currentClient) renderDetail();
-      toast(v>0?"Tasa actualizada":"Tasa borrada");
-    });
-  }
-
   /* ---------------- Mi comercio ---------------- */
   function resizeLogoFile(file){
     return new Promise((resolve,reject)=>{
@@ -1187,6 +1151,13 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏
         <input class="input" id="bizPhone" type="tel" inputmode="tel" placeholder="Ej: +58 412 1234567" value="${esc(b.phone)}">
         <div class="hint">Estos datos aparecen en el estado de cuenta, las notas de entrega y los avisos de cobro por WhatsApp.</div>
       </div>
+      <div class="field">
+        <label>Tasa de cambio (Bs por $)</label>
+        <div class="input-money"><span class="cur">Bs</span>
+          <input id="bizRate" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01" value="${db.rate>0?db.rate:""}">
+        </div>
+        <div class="hint">Se usa solo para mostrar los montos en bolívares al momento de cobrar. Los precios siempre se guardan en dólares.</div>
+      </div>
       <button class="btn-primary" id="saveBiz">Guardar</button>
     `);
     let pendingLogo = b.logo || "";
@@ -1211,7 +1182,10 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏
         phone: $("#bizPhone").value.trim().slice(0,40),
         logo: pendingLogo
       };
-      save(); history.back(); renderHome(); toast("Datos del comercio guardados ✓");
+      const rv = parseFloat($("#bizRate").value)||0;
+      db.rate = rv>0 ? +rv : 0;
+      save(); history.back(); renderHome(); if(currentClient) renderDetail();
+      toast("Datos del comercio guardados ✓");
     });
   }
 
@@ -1791,9 +1765,8 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏
   /* ---------------- Events ---------------- */
   $("#addClientFab").addEventListener("click",()=>openClientSheet());
   $("#statementBtn").addEventListener("click",generateStatement);
-  $("#rateChip").addEventListener("click",openRateSheet);
   $("#businessBtn").addEventListener("click",openBusinessSheet);
-  $("#summary").addEventListener("click",e=>{ if(db.rate<=0) openRateSheet(); });
+  $("#summary").addEventListener("click",e=>{ if(db.rate<=0) openBusinessSheet(); });
   $("#detailBack").addEventListener("click",()=>history.back());
   $("#editClientBtn").addEventListener("click",()=>{ if(currentClient) openClientSheet(currentClient); });
   $("#search").addEventListener("input",e=>{ searchTerm=e.target.value; renderList(); });
