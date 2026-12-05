@@ -1,6 +1,6 @@
 # DE-GUSTOD · Control de fiados 🟢
 
-> App cliente construida sobre **PANALINK.IO**, la plataforma de apps de control para pequeños negocios (aún sin dominio propio). DE-GUSTOD es uno de sus clientes; el nombre de la plataforma y el del negocio se mantienen separados a propósito.
+> App cliente construida sobre **PANALINK.IO**, la plataforma de apps de control para pequeños negocios (aún sin dominio propio). DE-GUSTOD es uno de sus clientes. La app se identifica en todas partes como **"[Nombre del comercio] by Panalink.io"** — el nombre comercial se configura desde "Mi comercio" dentro de la app y por defecto, si no se configura, se usa "DE-GUSTOD".
 
 App web **minimalista** para llevar el **control de cuentas por cobrar (fiado)** de un pequeño negocio, pensada para usarse en **un solo teléfono**.
 

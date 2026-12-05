@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DE-GUSTOD">
-<title>DE-GUSTOD · Control de fiados</title>
+<title>DE-GUSTOD by Panalink.io · Control de fiados</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22Panalink.io%22%3E%0A%20%20%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%230E8388%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(8%2018)%22%3E%0A%20%20%20%20%3Crect%20x%3D%2210%22%20y%3D%2227%22%20width%3D%2236%22%20height%3D%2222%22%20rx%3D%2211%22%20transform%3D%22rotate(-20%2028%2038)%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%2236%22%20height%3D%2222%22%20rx%3D%2211%22%20transform%3D%22rotate(20%2044%2038)%22%20stroke%3D%22%23FF7A59%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22Panalink.io%22%3E%0A%20%20%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%230E8388%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(8%2018)%22%3E%0A%20%20%20%20%3Crect%20x%3D%2210%22%20y%3D%2227%22%20width%3D%2236%22%20height%3D%2222%22%20rx%3D%2211%22%20transform%3D%22rotate(-20%2028%2038)%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%2236%22%20height%3D%2222%22%20rx%3D%2211%22%20transform%3D%22rotate(20%2044%2038)%22%20stroke%3D%22%23FF7A59%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A">
 <style>
@@ -93,8 +93,10 @@
   .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
   .brand .logo{width:34px;height:34px;border-radius:10px;flex:none;display:block}
-  .brand h1{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em;white-space:nowrap}
+  .brand .brand-text{min-width:0}
+  .brand h1{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand h1 span{color:var(--brand)}
+  .brand .brand-by{margin:0;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rate-chip{
     display:flex;align-items:center;gap:6px;
     background:var(--card);border:1px solid var(--line);
@@ -336,6 +338,7 @@
   #printArea .doc{font-family:var(--font);color:#111;padding:4px}
   #printArea h1{font-size:22px;margin:0 0 2px}
   #printArea h1 span{color:#0E7C5B}
+  #printArea h1 .brandby{font-size:13px;font-weight:500;color:#888;margin-left:4px}
   #printArea .sub{font-size:12px;color:#555;margin:0 0 2px}
   #printArea .cli{margin-top:18px}
   #printArea .cli h2{font-size:15px;margin:0 0 2px;border-bottom:2px solid #111;padding-bottom:3px}
@@ -377,7 +380,10 @@
     <div class="top-row">
       <div class="brand">
         <img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22Panalink.io%22%3E%0A%20%20%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%230E8388%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(8%2018)%22%3E%0A%20%20%20%20%3Crect%20x%3D%2210%22%20y%3D%2227%22%20width%3D%2236%22%20height%3D%2222%22%20rx%3D%2211%22%20transform%3D%22rotate(-20%2028%2038)%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%2236%22%20height%3D%2222%22%20rx%3D%2211%22%20transform%3D%22rotate(20%2044%2038)%22%20stroke%3D%22%23FF7A59%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="">
-        <h1>DE-<span>GUSTOD</span></h1>
+        <div class="brand-text">
+          <h1 id="appTitle">DE-<span>GUSTOD</span></h1>
+          <p class="brand-by">by Panalink.io</p>
+        </div>
       </div>
       <button class="icon-btn" id="businessBtn" aria-label="Mi comercio">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
@@ -574,16 +580,24 @@
 
   /* ---------------- Mi comercio (datos del negocio) ---------------- */
   function businessName(){ return (db.business && db.business.name.trim()) || "DE-GUSTOD"; }
+  function brandTag(){ return businessName()+" by Panalink.io"; }
   function letterheadHtml(){
     const b = db.business || {};
     const lines = [b.rif ? "RIF: "+esc(b.rif) : "", b.address ? esc(b.address) : "", b.phone ? "Tel: "+esc(b.phone) : ""].filter(Boolean);
     return `<div class="letterhead">
         ${b.logo ? `<img src="${b.logo}" alt="">` : ""}
         <div>
-          <h1>${b.name ? esc(b.name) : `DE-<span>GUSTOD</span>`}</h1>
+          <h1>${b.name ? esc(b.name) : `DE-<span>GUSTOD</span>`} <span class="brandby">by Panalink.io</span></h1>
           ${lines.length ? `<div class="bizlines">${lines.join(" · ")}</div>` : ""}
         </div>
       </div>`;
+  }
+  // Refleja el nombre del comercio en el encabezado y el título de la pestaña
+  function renderBrandTitle(){
+    const biz = db.business && db.business.name.trim();
+    const h1 = $("#appTitle");
+    if(h1) h1.innerHTML = biz ? esc(biz) : `DE-<span>GUSTOD</span>`;
+    document.title = brandTag()+" · Control de fiados";
   }
 
   /* ---------------- Helpers ---------------- */
@@ -726,7 +740,7 @@
     return e;
   }
 
-  function renderHome(){ renderSummary(); renderTop5(); renderList(); renderPayHome(); }
+  function renderHome(){ renderBrandTitle(); renderSummary(); renderTop5(); renderList(); renderPayHome(); }
 
   /* ---------------- Detail view ---------------- */
   let currentClient = null;
@@ -922,7 +936,9 @@ ${lines.join("\n")}
 
 Total a pagar: $${fmtUsd(total)}${totBs}
 
-Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
+Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏
+
+— ${brandTag()}`;
 
     const num = (c.phone||"").replace(/[^\d]/g,"");
     if(!num){
@@ -1195,7 +1211,7 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
         phone: $("#bizPhone").value.trim().slice(0,40),
         logo: pendingLogo
       };
-      save(); history.back(); toast("Datos del comercio guardados ✓");
+      save(); history.back(); renderHome(); toast("Datos del comercio guardados ✓");
     });
   }
 
@@ -1236,7 +1252,7 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
         </table></div>`;
     }
     html += `<div class="grand"><span>Total por cobrar</span><span>$${fmtUsd(grand)}${db.rate>0?" · "+fmtVes(ves(grand)):""}</span></div>
-      <p class="foot">Documento generado desde la app DE-GUSTOD. Los montos en bolívares se calculan a la tasa indicada.</p></div>`;
+      <p class="foot">Documento generado desde ${esc(brandTag())}. Los montos en bolívares se calculan a la tasa indicada.</p></div>`;
 
     $("#printArea").innerHTML = html;
     setTimeout(()=>window.print(), 60);
@@ -1270,7 +1286,7 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
         <div>Entregado por</div>
         <div>Recibido conforme</div>
       </div>
-      <p class="foot">Documento generado desde la app DE-GUSTOD.</p>
+      <p class="foot">Documento generado desde ${esc(brandTag())}.</p>
     </div>`;
     $("#printArea").innerHTML = html;
     setTimeout(()=>window.print(), 60);
@@ -1370,7 +1386,8 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
   }
   function backupFile(){
     const d = new Date();
-    const name = "DE-GUSTOD-respaldo-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".json";
+    const slug = businessName().replace(/[\\/:*?"<>|]/g,"").trim().replace(/\s+/g,"-") || "DE-GUSTOD";
+    const name = slug+"-respaldo-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".json";
     const body = JSON.stringify({app:"DE-GUSTOD", version:2, exportedAt:d.toISOString(), data:db}, null, 1);
     return new File([body], name, {type:"application/json"});
   }
@@ -1397,7 +1414,7 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
     });
     const sh = $("#bkShare");
     if(sh) sh.addEventListener("click",async()=>{
-      try{ await navigator.share({files:[backupFile()], title:"Respaldo DE-GUSTOD"}); markBackup(); toast("Respaldo compartido ✓"); }
+      try{ await navigator.share({files:[backupFile()], title:"Respaldo "+businessName()}); markBackup(); toast("Respaldo compartido ✓"); }
       catch(e){ /* cancelado */ }
     });
     $("#bkImp").addEventListener("click",()=>$("#importFile").click());
