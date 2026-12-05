@@ -226,6 +226,15 @@
   .btn-sm.abono{color:var(--btn-gray)}
   .btn-sm.undo{color:var(--btn-gray)}
   .btn-sm.del{color:var(--danger);flex:none;padding:10px 14px}
+  .btn-sm.note{color:var(--btn-gray);flex:none;padding:10px 14px}
+  /* Mi comercio: logo */
+  .logo-pick{display:flex;align-items:center;gap:12px}
+  .logo-preview{width:56px;height:56px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none}
+  .logo-preview img{width:100%;height:100%;object-fit:contain}
+  .logo-preview svg{color:var(--muted)}
+  .logo-actions{display:flex;flex-direction:column;gap:6px}
+  .logo-actions button{font-size:13.5px;font-weight:700;color:var(--btn-blue-ink);text-align:left}
+  .logo-actions button.rm{color:var(--danger)}
 
   /* ---------- Modal ---------- */
   .scrim{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.42);opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -331,6 +340,16 @@
   #printArea .cli{margin-top:18px}
   #printArea .cli h2{font-size:15px;margin:0 0 2px;border-bottom:2px solid #111;padding-bottom:3px}
   #printArea .cli .ph{font-size:11px;color:#555;font-weight:normal}
+  #printArea .letterhead{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+  #printArea .letterhead img{max-height:58px;max-width:120px;object-fit:contain}
+  #printArea .bizlines{font-size:11px;color:#555;line-height:1.5;margin:6px 0 2px}
+  #printArea .note-head{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0 10px}
+  #printArea .note-head h2{font-size:17px;margin:0}
+  #printArea .note-head .ref{font-size:11px;color:#555;text-align:right}
+  #printArea .note-client{border:1px solid #ccc;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12.5px}
+  #printArea .note-client b{display:block;font-size:14px;margin-bottom:2px}
+  #printArea .sign{display:flex;gap:24px;margin-top:48px}
+  #printArea .sign div{flex:1;border-top:1px solid #111;padding-top:6px;font-size:11px;color:#555;text-align:center}
   #printArea table{width:100%;border-collapse:collapse;font-size:12px;margin-top:5px}
   #printArea th,#printArea td{text-align:left;padding:5px 6px;border-bottom:1px solid #ccc}
   #printArea th{background:#f0f2f4;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
@@ -360,6 +379,9 @@
         <img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22RubisFiao%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312B487%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A7D5E%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3C!--%20receipt%20--%3E%0A%20%20%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M170%2096h172a20%2020%200%200%201%2020%2020v268l-30-20-30%2020-30-20-30%2020-30-20-30%2020-32-20V116a20%2020%200%200%201%2020-20z%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%230A7D5E%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22168%22%20x2%3D%22316%22%20y2%3D%22168%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22216%22%20x2%3D%22316%22%20y2%3D%22216%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22264%22%20x2%3D%22272%22%20y2%3D%22264%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C!--%20check%20coin%20--%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22%230A7D5E%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2210%22%20opacity%3D%220.35%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M318%20352l24%2026%2046-52%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A" alt="">
         <h1>DE-<span>GUSTOD</span></h1>
       </div>
+      <button class="icon-btn" id="businessBtn" aria-label="Mi comercio">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      </button>
       <button class="rate-chip" id="rateChip" aria-label="Editar tasa de cambio">
         <span class="dot"></span>
         <span id="rateVal">—</span>
@@ -501,7 +523,7 @@
   // No borra ni modifica ningún dato guardado; solo bloquea la interacción mientras está en true.
   const ACCESS_PAUSED = false;
   const KEY = "degustod.v1";
-  const DEFAULT = { rate: 0, clients: [], accounts: [], suppliers: [], bills: [] };
+  const DEFAULT = { rate: 0, clients: [], accounts: [], suppliers: [], bills: [], business: {name:"", rif:"", address:"", phone:"", logo:""} };
   let db = load();
 
   function load(){
@@ -537,6 +559,11 @@
         issueDate:date(x.issueDate), dueDate:date(x.dueDate), createdAt:date(x.createdAt)||todayStr(),
         payments:(Array.isArray(x.payments)?x.payments:[]).filter(y=>y&&typeof y==="object").map(y=>({amount:num(y.amount), date:date(y.date)||todayStr()})),
         paidAt:date(x.paidAt)}));
+    const biz = (d.business && typeof d.business==="object") ? d.business : {};
+    out.business = {
+      name: str(biz.name,120), rif: str(biz.rif,40), address: str(biz.address,200), phone: str(biz.phone,40),
+      logo: (typeof biz.logo==="string" && biz.logo.startsWith("data:image")) ? biz.logo.slice(0,900000) : ""
+    };
     return out;
   }
   function save(){
@@ -544,6 +571,20 @@
     catch(e){ toast("No se pudo guardar: almacenamiento lleno o bloqueado"); }
   }
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+  /* ---------------- Mi comercio (datos del negocio) ---------------- */
+  function businessName(){ return (db.business && db.business.name.trim()) || "DE-GUSTOD"; }
+  function letterheadHtml(){
+    const b = db.business || {};
+    const lines = [b.rif ? "RIF: "+esc(b.rif) : "", b.address ? esc(b.address) : "", b.phone ? "Tel: "+esc(b.phone) : ""].filter(Boolean);
+    return `<div class="letterhead">
+        ${b.logo ? `<img src="${b.logo}" alt="">` : ""}
+        <div>
+          <h1>${b.name ? esc(b.name) : `DE-<span>GUSTOD</span>`}</h1>
+          ${lines.length ? `<div class="bizlines">${lines.join(" · ")}</div>` : ""}
+        </div>
+      </div>`;
+  }
 
   /* ---------------- Helpers ---------------- */
   const $ = s => document.querySelector(s);
@@ -813,6 +854,11 @@
       undo.addEventListener("click",()=>reopenAccount(a.id));
       actions.append(undo);
     }
+    const note = el("button","btn-sm note");
+    note.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M14 3.5V7h3M8 11.5h8M8 15h5"/></svg>`;
+    note.setAttribute("aria-label","Nota de entrega");
+    note.addEventListener("click",()=>generateDeliveryNote(a.id));
+    actions.append(note);
     const del = el("button","btn-sm del");
     del.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>`;
     del.addEventListener("click",()=>deleteAccount(a.id));
@@ -870,7 +916,7 @@
     const totBs = db.rate>0 ? `\nTotal en bolívares: ${fmtVes(ves(total))} (tasa ${(+db.rate).toLocaleString("es-VE",{maximumFractionDigits:2})} Bs/$)` : "";
     const msg =
 `Hola ${c.name}, ¡buen día! 👋
-Te recuerdo con cariño tu cuenta pendiente en DE-GUSTOD:
+Te recuerdo con cariño tu cuenta pendiente en ${businessName()}:
 
 ${lines.join("\n")}
 
@@ -1070,6 +1116,89 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
     });
   }
 
+  /* ---------------- Mi comercio ---------------- */
+  function resizeLogoFile(file){
+    return new Promise((resolve,reject)=>{
+      if(!/^image\//.test(file.type)){ reject(new Error("Elige una imagen")); return; }
+      const reader = new FileReader();
+      reader.onerror = ()=>reject(new Error("No se pudo leer la imagen"));
+      reader.onload = ()=>{
+        const img = new Image();
+        img.onerror = ()=>reject(new Error("Imagen inválida"));
+        img.onload = ()=>{
+          const max = 240;
+          const scale = Math.min(1, max/Math.max(img.width,img.height));
+          const w = Math.max(1,Math.round(img.width*scale)), h = Math.max(1,Math.round(img.height*scale));
+          const cv = document.createElement("canvas"); cv.width=w; cv.height=h;
+          const ctx = cv.getContext("2d");
+          ctx.drawImage(img,0,0,w,h);
+          resolve(cv.toDataURL("image/png"));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function openBusinessSheet(){
+    const b = db.business || {};
+    openSheet(`
+      <h3>Mi comercio</h3>
+      <div class="field">
+        <label>Logo (opcional)</label>
+        <div class="logo-pick">
+          <div class="logo-preview" id="logoPrev">${b.logo?`<img src="${b.logo}" alt="">`:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>`}</div>
+          <div class="logo-actions">
+            <button type="button" id="logoPick">${b.logo?"Cambiar logo":"Subir logo"}</button>
+            ${b.logo?`<button type="button" class="rm" id="logoRm">Quitar logo</button>`:""}
+          </div>
+        </div>
+        <input type="file" id="logoFile" accept="image/*" hidden>
+      </div>
+      <div class="field">
+        <label>Nombre comercial</label>
+        <input class="input" id="bizName" type="text" placeholder="Ej: DE-GUSTOD" value="${esc(b.name)}" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>RIF</label>
+        <input class="input" id="bizRif" type="text" placeholder="Ej: J-12345678-9" value="${esc(b.rif)}" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Dirección</label>
+        <input class="input" id="bizAddr" type="text" placeholder="Ej: Av. Principal, Caracas" value="${esc(b.address)}" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Teléfono de contacto</label>
+        <input class="input" id="bizPhone" type="tel" inputmode="tel" placeholder="Ej: +58 412 1234567" value="${esc(b.phone)}">
+        <div class="hint">Estos datos aparecen en el estado de cuenta, las notas de entrega y los avisos de cobro por WhatsApp.</div>
+      </div>
+      <button class="btn-primary" id="saveBiz">Guardar</button>
+    `);
+    let pendingLogo = b.logo || "";
+    const prev = $("#logoPrev");
+    function refreshPrev(){
+      prev.innerHTML = pendingLogo ? `<img src="${pendingLogo}" alt="">` : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>`;
+    }
+    $("#logoPick").addEventListener("click",()=>$("#logoFile").click());
+    $("#logoFile").addEventListener("change",async e=>{
+      const f = e.target.files[0]; e.target.value="";
+      if(!f) return;
+      try{ pendingLogo = await resizeLogoFile(f); refreshPrev(); toast("Logo listo, no olvides Guardar"); }
+      catch(err){ toast(err.message||"No se pudo usar esa imagen"); }
+    });
+    const rm = $("#logoRm");
+    if(rm) rm.addEventListener("click",()=>{ pendingLogo=""; refreshPrev(); });
+    $("#saveBiz").addEventListener("click",()=>{
+      db.business = {
+        name: $("#bizName").value.trim().slice(0,120),
+        rif: $("#bizRif").value.trim().slice(0,40),
+        address: $("#bizAddr").value.trim().slice(0,200),
+        phone: $("#bizPhone").value.trim().slice(0,40),
+        logo: pendingLogo
+      };
+      save(); history.back(); toast("Datos del comercio guardados ✓");
+    });
+  }
+
   /* ---------------- Estado de cuenta general (PDF) ---------------- */
   function generateStatement(){
     // Todas las cuentas por cobrar (con saldo pendiente), agrupadas y ordenadas por cliente
@@ -1086,7 +1215,7 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
 
     let grand = 0;
     let html = `<div class="doc">
-      <h1>DE-<span>GUSTOD</span></h1>
+      ${letterheadHtml()}
       <p class="sub">Estado de cuenta general — cuentas por cobrar</p>
       <p class="sub">Generado el ${fdate} · Tasa: ${rateTxt} · ${groups.length} cliente(s)</p>`;
 
@@ -1113,6 +1242,39 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
     setTimeout(()=>window.print(), 60);
   }
 
+  /* ---------------- Nota de entrega (PDF, por cuenta) ---------------- */
+  function generateDeliveryNote(accId){
+    const a = db.accounts.find(x=>x.id===accId); if(!a) return;
+    const c = db.clients.find(x=>x.id===a.clientId);
+    const now = new Date();
+    const fdate = String(now.getDate()).padStart(2,"0")+"/"+String(now.getMonth()+1).padStart(2,"0")+"/"+now.getFullYear();
+    const ref = (a.createdAt||todayStr()).replace(/-/g,"") + "-" + a.id.slice(-4).toUpperCase();
+    const rem = accRemaining(a);
+    const bs = db.rate>0 ? fmtVes(ves(a.amountUsd)) : "—";
+    const html = `<div class="doc">
+      ${letterheadHtml()}
+      <div class="note-head">
+        <h2>Nota de entrega</h2>
+        <div class="ref">N.º ${esc(ref)}<br>${fdate}</div>
+      </div>
+      <div class="note-client">
+        <b>${c?esc(c.name):"Cliente"}</b>
+        ${c&&c.phone?esc(c.phone):""}
+      </div>
+      <table>
+        <thead><tr><th>Producto / concepto</th><th class="num">US$</th><th class="num">Bs</th></tr></thead>
+        <tbody><tr><td>${esc(a.product)}</td><td class="num">$${fmtUsd(a.amountUsd)}</td><td class="num">${bs}</td></tr></tbody>
+      </table>
+      <p class="sub" style="margin-top:10px">${a.dueDate?`Fecha de pago acordada: ${fmtDateShort(a.dueDate)}`:"Sin fecha de pago acordada"}${rem<a.amountUsd-0.001?` · Ya abonado: $${fmtUsd(a.amountUsd-rem)}`:""}</p>
+      <div class="sign">
+        <div>Entregado por</div>
+        <div>Recibido conforme</div>
+      </div>
+      <p class="foot">Documento generado desde la app DE-GUSTOD.</p>
+    </div>`;
+    $("#printArea").innerHTML = html;
+    setTimeout(()=>window.print(), 60);
+  }
 
   /* ---------------- Abono total a la cuenta del cliente ---------------- */
   function openClientAbonoSheet(cid){
@@ -1613,6 +1775,7 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
   $("#addClientFab").addEventListener("click",()=>openClientSheet());
   $("#statementBtn").addEventListener("click",generateStatement);
   $("#rateChip").addEventListener("click",openRateSheet);
+  $("#businessBtn").addEventListener("click",openBusinessSheet);
   $("#summary").addEventListener("click",e=>{ if(db.rate<=0) openRateSheet(); });
   $("#detailBack").addEventListener("click",()=>history.back());
   $("#editClientBtn").addEventListener("click",()=>{ if(currentClient) openClientSheet(currentClient); });
