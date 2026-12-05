@@ -200,9 +200,18 @@
   .client-total .b{font-size:14px;color:var(--muted);font-weight:600}
   .client-total.done .u{color:var(--brand)}
 
-  .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:#1FA855;font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out,opacity .15s}
-  .wa-btn:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
-  .wa-btn:disabled{color:var(--muted);box-shadow:inset -1px -1px 3px var(--relief-hi), inset 2px 2px 5px var(--relief-lo);opacity:.7}
+  /* Cargar nueva cuenta: botón protagonista en el detalle de cliente */
+  .add-acc-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--glass);color:var(--btn-blue-ink);font-weight:800;font-size:16.5px;padding:16px;border-radius:16px;margin-bottom:12px;border:1.5px solid var(--btn-blue);box-shadow:-3px -3px 7px var(--relief-hi), 4px 5px 11px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
+  .add-acc-btn:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 8px var(--relief-lo)}
+  .add-acc-btn .plus{width:26px;height:26px;border-radius:50%;background:var(--btn-blue);color:#fff;display:grid;place-items:center;flex:none}
+  /* Fila compacta: abonar / pagar todo / WhatsApp */
+  .quick-row{display:flex;gap:8px;margin-bottom:16px}
+  .quick-row .qbtn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--glass);border:1px solid var(--relief-lo);border-radius:14px;padding:10px 4px;font-size:11.5px;font-weight:700;color:var(--btn-blue-ink);box-shadow:-2px -2px 5px var(--relief-hi), 3px 3px 7px var(--relief-lo);transition:box-shadow .12s ease-out;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .quick-row .qbtn:active{box-shadow:inset -2px -2px 4px var(--relief-hi), inset 2px 2px 5px var(--relief-lo)}
+  .quick-row .qbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .quick-row .qbtn.abono{color:var(--btn-gray)}
+  .quick-row .qbtn.wa{color:#1FA855}
+  .quick-row .qbtn.wa:disabled{color:var(--muted);box-shadow:inset -1px -1px 3px var(--relief-hi), inset 2px 2px 5px var(--relief-lo);opacity:.7}
 
   .acc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow);margin-bottom:10px;position:relative;overflow:hidden}
   .acc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
@@ -277,8 +286,6 @@
   .debt-status .row b{color:var(--ink);font-weight:800}
   .debt-status .row.owe b{color:var(--danger)}
   .debt-status .row.ok b{color:var(--btn-blue-ink)}
-  .abono-all{color:var(--btn-gray)}
-  .abono-all .ico{color:var(--btn-gray)}
   /* Top 5 semanal */
   .top5{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:14px}
   .top5 h2{font-size:14px;font-weight:700;margin:0 0 2px;text-transform:uppercase;letter-spacing:.01em;color:var(--muted)}
@@ -319,11 +326,6 @@
   .bk-row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:6px}
   .bk-row b{color:var(--ink)}
   .bk-note{font-size:13px;color:var(--muted);margin:10px 0 14px;line-height:1.45}
-  /* Pagar toda la cuenta del cliente */
-  .pay-all{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--glass);color:var(--btn-blue-ink);font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;border:1px solid var(--relief-lo);box-shadow:-3px -3px 6px var(--relief-hi), 4px 4px 9px var(--relief-lo);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:box-shadow .12s ease-out}
-  .pay-all:active{box-shadow:inset -2px -2px 5px var(--relief-hi), inset 3px 3px 7px var(--relief-lo)}
-  .pay-all .ico{width:20px;height:20px;flex:none;color:var(--btn-blue)}
-
   /* new-account item rows inside add modal */
   .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);z-index:80;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -792,35 +794,32 @@
     }
     body.appendChild(tot);
 
-    // Botón: abono total a la cuenta del cliente (pago parcial repartido entre sus cuentas)
-    if(pending.length){
-      const abAll = el("button","pay-all abono-all");
-      abAll.innerHTML = `<span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span> Abonar a la cuenta`;
-      abAll.addEventListener("click",()=>openClientAbonoSheet(c.id));
-      body.appendChild(abAll);
-    }
-
-    // Botón: pagar toda la cuenta del cliente (salda todas sus cuentas pendientes)
-    if(pending.length){
-      const payAll = el("button","pay-all");
-      payAll.innerHTML = `<span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Pagar toda la cuenta ($${fmtUsd(bal)})`;
-      payAll.addEventListener("click",()=>settleAllClient(c.id));
-      body.appendChild(payAll);
-    }
-
-    const wa = el("button","wa-btn");
-    wa.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.5c-.1.1-.3.3-.4.4-.1.1-.3.3-.1.5.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1.1-.2.6-.7.8-.9.1-.2.3-.2.5-.1l1.7.8c.5.2.8.4.9.5.1.2.1.7-.1 1.3Z"/></svg>
-      ${pending.length?`Recordar por WhatsApp`:`Sin deudas que recordar`}`;
-    wa.disabled = !pending.length;
-    wa.addEventListener("click",()=>sendWhatsApp(c));
-    body.appendChild(wa);
-
-    // add account button
-    const addBtn = el("button","btn-primary");
-    addBtn.textContent = "＋  Cargar nueva cuenta";
-    addBtn.style.marginBottom="16px";
+    // Botón protagonista: cargar nueva cuenta (acción principal, va primero)
+    const addBtn = el("button","add-acc-btn");
+    addBtn.innerHTML = `<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span> Cargar nueva cuenta`;
     addBtn.addEventListener("click",()=>openAccountSheet(c.id));
     body.appendChild(addBtn);
+
+    // Fila compacta: abonar / pagar todo / WhatsApp
+    const row = el("div","quick-row");
+    if(pending.length){
+      const abAll = el("button","qbtn abono");
+      abAll.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Abonar</span>`;
+      abAll.addEventListener("click",()=>openClientAbonoSheet(c.id));
+      row.appendChild(abAll);
+
+      const payAll = el("button","qbtn");
+      payAll.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Pagar todo</span>`;
+      payAll.addEventListener("click",()=>settleAllClient(c.id));
+      row.appendChild(payAll);
+    }
+    const wa = el("button","qbtn wa");
+    wa.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.5c-.1.1-.3.3-.4.4-.1.1-.3.3-.1.5.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1.1-.2.6-.7.8-.9.1-.2.3-.2.5-.1l1.7.8c.5.2.8.4.9.5.1.2.1.7-.1 1.3Z"/></svg><span>${pending.length?"WhatsApp":"Sin deuda"}</span>`;
+    wa.disabled = !pending.length;
+    wa.title = pending.length ? "Recordar por WhatsApp" : "Sin deudas que recordar";
+    wa.addEventListener("click",()=>sendWhatsApp(c));
+    row.appendChild(wa);
+    body.appendChild(row);
 
     if(!accs.length){
       body.appendChild(emptyState("receipt","Sin cuentas","Este cliente no tiene fiados registrados. Carga la primera cuenta con el botón de arriba."));
