@@ -288,8 +288,10 @@
   #pauseOverlay h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
   #pauseOverlay p{margin:0;max-width:300px;color:var(--muted);font-size:14.5px;line-height:1.5}
   [hidden]{display:none!important}
-  .platform-credit{text-align:center;font-size:11.5px;color:var(--muted);opacity:.75;margin:22px 0 8px;letter-spacing:.01em}
-  .platform-credit b{color:var(--muted);font-weight:700}
+  .platform-credit{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:var(--muted);opacity:.8;margin:22px 0 8px;letter-spacing:.01em}
+  .platform-credit svg{flex:none;opacity:.9}
+  .platform-credit .pname{font-weight:700;color:var(--muted)}
+  .platform-credit .pio{font-weight:500;color:var(--muted);opacity:.75}
   .tabs{display:flex;gap:6px;margin-top:12px;padding:4px;border-radius:14px;background:var(--bg);box-shadow:inset 1px 1px 4px var(--relief-lo),inset -1px -1px 3px var(--relief-hi)}
   .tabs button{flex:1;padding:9px 6px;border-radius:11px;font-weight:700;font-size:14px;color:var(--btn-gray);transition:box-shadow .12s ease-out,color .15s}
   .tabs button.on{color:var(--btn-blue-ink);background:var(--glass);border:1px solid var(--relief-lo);box-shadow:-2px -2px 4px var(--relief-hi),2px 2px 5px var(--relief-lo)}
@@ -423,7 +425,13 @@
     <div class="client-list" id="supList"></div>
   </main>
 
-  <p class="platform-credit">Plataforma <b>PANALINK.IO</b></p>
+  <p class="platform-credit">Plataforma
+    <svg width="15" height="15" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <rect x="13" y="35" width="50" height="30" rx="15" transform="rotate(-20 38 50)" stroke="#0E8388" stroke-width="12"/>
+      <rect x="37" y="35" width="50" height="30" rx="15" transform="rotate(20 62 50)" stroke="#FF7A59" stroke-width="12"/>
+    </svg>
+    <span><span class="pname">Panalink</span><span class="pio">.io</span></span>
+  </p>
 
   <button class="fab" id="addClientFab">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
