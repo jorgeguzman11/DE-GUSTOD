@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-<meta name="description" content="DE-GUSTOD — Control de cuentas por cobrar (fiado) para pequeños negocios. Lleva el fiado por cliente, precios en dólares, tasa a bolívares y recordatorios por WhatsApp. Funciona sin conexión.">
+<meta name="description" content="DE-GUSTOD — Control de cuentas por cobrar (fiado) para pequeños negocios. Lleva el fiado por cliente, precios en dólares, tasa a bolívares y recordatorios por WhatsApp. Funciona sin conexión. App cliente de la plataforma PANALINK.IO.">
 <meta name="theme-color" content="#0E9E77">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -288,6 +288,8 @@
   #pauseOverlay h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
   #pauseOverlay p{margin:0;max-width:300px;color:var(--muted);font-size:14.5px;line-height:1.5}
   [hidden]{display:none!important}
+  .platform-credit{text-align:center;font-size:11.5px;color:var(--muted);opacity:.75;margin:22px 0 8px;letter-spacing:.01em}
+  .platform-credit b{color:var(--muted);font-weight:700}
   .tabs{display:flex;gap:6px;margin-top:12px;padding:4px;border-radius:14px;background:var(--bg);box-shadow:inset 1px 1px 4px var(--relief-lo),inset -1px -1px 3px var(--relief-hi)}
   .tabs button{flex:1;padding:9px 6px;border-radius:11px;font-weight:700;font-size:14px;color:var(--btn-gray);transition:box-shadow .12s ease-out,color .15s}
   .tabs button.on{color:var(--btn-blue-ink);background:var(--glass);border:1px solid var(--relief-lo);box-shadow:-2px -2px 4px var(--relief-hi),2px 2px 5px var(--relief-lo)}
@@ -420,6 +422,8 @@
     <div class="section-head"><h2>Proveedores</h2><span class="count" id="supCount"></span></div>
     <div class="client-list" id="supList"></div>
   </main>
+
+  <p class="platform-credit">Plataforma <b>PANALINK.IO</b></p>
 
   <button class="fab" id="addClientFab">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
