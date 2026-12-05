@@ -1,5 +1,5 @@
 /* DE-GUSTOD · Service worker — permite usar la app sin conexión */
-const CACHE = "degustod-v8";
+const CACHE = "degustod-v9";
 const ARCHIVOS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", e => {

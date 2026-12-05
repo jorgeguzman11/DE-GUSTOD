@@ -279,11 +279,6 @@
   .top5 .amt{font-weight:800;font-size:15px}
   .top5 .none{font-size:13.5px;color:var(--muted);padding:6px 0 2px}
   /* Aviso del proveedor */
-  .bill-msg{font-size:15px;line-height:1.5;margin:0 0 14px}
-  .bill-box{border:1px solid var(--relief-lo);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:grid;gap:6px;box-shadow:inset -1px -1px 3px var(--relief-hi),inset 2px 2px 5px var(--relief-lo)}
-  .bill-box .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600}
-  .bill-box .row b{color:var(--ink);font-weight:800}
-  .bill-box .row.late b{color:var(--danger)}
 
 /* ---------- Pausa de acceso (reversible) ---------- */
   #pauseOverlay{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px;text-align:center;background:color-mix(in srgb, var(--bg) 97%, black 3%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -1191,35 +1186,6 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
   }
 
   /* ---------------- Aviso del proveedor (alojamiento y data) ---------------- */
-  const BILL_KEY = "degustod.billing";
-  const BILL_DUE = "2026-11-29";
-  const BILL_PRICE = 24.99;
-  const BILL_MSG = "Mensaje de alojamiento y data, en el siguiente te recordamos que tu prueba en nuestro servidor esta por llegar a su fin y que pagando un nuevo año tienes beneficios ilimitados y base de datos segura del scrip";
-  function maybeShowBilling(){
-    let last = null;
-    try{ last = (JSON.parse(localStorage.getItem(BILL_KEY)||"{}")).last || null; }catch(e){}
-    const today = todayStr();
-    if(last){
-      const gap = Math.round((parseDate(today)-parseDate(last))/86400000);
-      if(gap<2) return; // se muestra cada 2 días
-    }
-    if(sheetOpen) return;
-    try{ localStorage.setItem(BILL_KEY, JSON.stringify({last:today})); }catch(e){}
-    const n = daysDiff(BILL_DUE);
-    const dueTxt = n>0 ? "Vence en "+n+(n===1?" día":" días") : (n===0 ? "Vence hoy" : "Plazo vencido hace "+Math.abs(n)+(Math.abs(n)===1?" día":" días"));
-    openSheet(`
-      <h3>Alojamiento y data</h3>
-      <p class="bill-msg">${esc(BILL_MSG)}</p>
-      <div class="bill-box">
-        <div class="row"><span>Pago anual (alojamiento + data)</span><b>$${fmtUsd(BILL_PRICE)}</b></div>
-        <div class="row ${n<0?"late":""}"><span>Fecha de vencimiento</span><b>${fmtDateShort(BILL_DUE)}</b></div>
-        <div class="row ${n<0?"late":""}"><span>Estado</span><b>${dueTxt}</b></div>
-      </div>
-      <button class="btn-primary" id="billOk">Entendido</button>
-    `);
-    $("#billOk").addEventListener("click",()=>history.back());
-  }
-
 
   /* ================= RESPALDO: exportar / importar ================= */
   const BK_KEY = "degustod.lastBackup";
@@ -1653,9 +1619,6 @@ Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
     document.body.style.overflow = "hidden";
   }
   renderHome();
-
-  // Aviso periódico del proveedor (cada 2 días)
-  setTimeout(maybeShowBilling, 700);
 
   // First-run: gently prompt for rate
   if(db.rate<=0 && db.clients.length===0){
